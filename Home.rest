@@ -1,0 +1,76 @@
+==========================================
+Remote device support for Soapy SDR
+==========================================
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/SoapySDR/images/soapy_sdr_logo.png
+
+Use any SoapySDR supported device transparently over a local network link.
+The remote support feature can turn any SDR into a network peripheral.
+
+**NOTE: UNDER DEVELOPMENT**
+
+^^^^^^^^^^^^^^^^^^^^^^^
+Dependencies
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The remote device support has no additional dependencies other than SoapySDR itself:
+
+* Install SoapySDR: https://github.com/pothosware/SoapySDR/wiki
+
+^^^^^^^^^^^^^^^^^^^^^^^
+Building Soapy Remote
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The CMake build system will locate SoapySDR development files on your system.
+The plugin module and SoapySDRServer application will be built
+and installed into the SoapySDR modules directory and bin/ directory (respectively).
+
+::
+
+    git clone https://github.com/pothosware/SoapyRemote.git
+    cd SoapyRemote
+    mkdir build
+    cd build
+    cmake ..
+    make
+    sudo make install
+
+^^^^^^^^^^^^^^^^^^^^^^^
+Running the server
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Run the server on the remote machine (the machine with the SDR hardware):
+::
+
+    SoapySDRServer --bind
+
+Or specify a custom bind address and port:
+::
+
+    SoapySDRServer --bind="0.0.0.0:1234"
+
+^^^^^^^^^^^^^^^^^^^^^^^
+Using the remote device
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The device should be supported transparently over the network using
+the standard SoapySDR API, SoapySDRUtil, and any applications
+built on top of the SoapySDR API. However, users will need to
+specify an additional argument to the device arguments
+to engage the remote support module:
+
+Specify the "remote" key to engage the support module:
+::
+
+    SoapySDRUtil --find="remote=myServer"
+
+Filter out local devices on the local system:
+::
+
+    SoapySDRUtil --find="remote=myServer, driver=remote"
+
+
+Specify the "driver" key filter on the remote system:
+::
+
+    SoapySDRUtil --find="remote=myServer, remoteDriver=bladerf"
