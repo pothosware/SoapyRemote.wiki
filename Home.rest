@@ -1,5 +1,5 @@
 ==========================================
-Remote device support for Soapy SDR
+Remote support for Soapy SDR
 ==========================================
 
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/SoapySDR/images/soapy_sdr_logo.png
