@@ -24,6 +24,7 @@ Building Soapy Remote
 The CMake build system will locate SoapySDR development files on your system.
 The plugin module and SoapySDRServer application will be built
 and installed into the SoapySDR modules directory and bin/ directory (respectively).
+The SoapyRemote project must be installed on both the remote and local system.
 
 ::
 
@@ -56,8 +57,7 @@ Using the remote device
 The device should be supported transparently over the network using
 the standard SoapySDR API, SoapySDRUtil, and any applications
 built on top of the SoapySDR API. However, users will need to
-specify an additional argument to the device arguments
-to engage the remote support module:
+specify an additional device argument to engage the remote support module:
 
 Specify the "remote" key to engage the support module:
 ::
