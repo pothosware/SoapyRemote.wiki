@@ -16,8 +16,6 @@ Potential use-cases for Soapy Remote:
 * aid in embedded-device development
 * or a work-around for software issues
 
-**NOTE: UNDER DEVELOPMENT**
-
 ^^^^^^^^^^^^^^^^^^^^^^^
 Dependencies
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -82,4 +80,11 @@ Filter out local devices on the local system:
 Specify the "driver" key filter on the remote system:
 ::
 
-    SoapySDRUtil --find="remote=myServer, remoteDriver=bladerf"
+    SoapySDRUtil --find="remote=myServer, remote:driver=bladerf"
+
+
+^^^^^^^^^^^^^^^^^^^^^^^
+Remote stream args
+^^^^^^^^^^^^^^^^^^^^^^^
+
+TODO document me...
