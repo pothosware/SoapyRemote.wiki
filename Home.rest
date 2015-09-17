@@ -60,7 +60,7 @@ Or specify a custom bind address and port:
     SoapySDRServer --bind="0.0.0.0:1234"
 
 ^^^^^^^^^^^^^^^^^^^^^^^
-Using the remote device
+Remote device args
 ^^^^^^^^^^^^^^^^^^^^^^^
 
 The device should be supported transparently over the network using
@@ -91,6 +91,20 @@ device only that would otherwise conflict with local keys:
 ::
 
     SoapySDRUtil --find="remote=myServer, remote:driver=bladerf"
+
+**Use a remote device with UHD**.
+UHD can communicate with the remote device when SoapyUHD is installed.
+The same instructions for "driver" and "remote" keys apply.
+We can even use SoapyRemote to share the device locally to several processes:
+::
+
+    uhd_find_devices --args="driver=remote,remote=myServer"
+
+    #use only SoapyRemote when UHD devices are available locally
+    uhd_find_devices --args="driver=remote,remote=myServer,type=soapy"
+
+    #example use of explicit type filter on remote server
+    uhd_find_devices --args="driver=remote,remote=myServer,remote:type=b200"
 
 ^^^^^^^^^^^^^^^^^^^^^^^
 Remote stream args
