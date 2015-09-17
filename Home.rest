@@ -16,6 +16,8 @@ Potential use-cases for Soapy Remote:
 * aid in embedded-device development
 * or a work-around for software issues
 
+.. contents:: SoapyRemote table of contents
+
 ^^^^^^^^^^^^^^^^^^^^^^^
 Dependencies
 ^^^^^^^^^^^^^^^^^^^^^^^
