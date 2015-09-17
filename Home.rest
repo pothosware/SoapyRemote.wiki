@@ -2,10 +2,10 @@
 Remote support for Soapy SDR
 ==========================================
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/SoapySDR/images/soapy_sdr_logo.png
-
 Use any SoapySDR supported device transparently over a local network link.
 The remote support feature can turn any SDR into a network peripheral.
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/SoapySDR/images/soapy_sdr_logo.png
 
 Potential use-cases for Soapy Remote:
 
