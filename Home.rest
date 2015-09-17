@@ -92,8 +92,7 @@ device only that would otherwise conflict with local keys:
 
     SoapySDRUtil --find="remote=myServer, remote:driver=bladerf"
 
-**Use a remote device with UHD**.
-UHD can communicate with the remote device when SoapyUHD is installed.
+**Use UHD with a remote device** when SoapyUHD is installed.
 The same instructions for "driver" and "remote" keys apply.
 We can even use SoapyRemote to share the device locally to several processes:
 ::
