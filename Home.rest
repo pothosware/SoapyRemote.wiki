@@ -69,24 +69,23 @@ specify an additional device argument to engage the remote support module:
 Specify the "remote" key to engage the support module.
 The value of the "remote" key should be the remote server's
 hostname or IP address. If a custom port was selected,
-the value may be myServer:portNum:
+the value should be specified as "myServer:portNum":
 ::
 
     SoapySDRUtil --find="remote=myServer"
 
 Filter out local devices on the local system with the "driver" key.
-The "driver" key specifies the remote plugin module,
-such that all other plugin modules will be ignored:
+When the "driver" key specifies the "remote" plugin module,
+all other plugin modules will be ignored by the device enumeration routine:
 ::
 
     SoapySDRUtil --find="remote=myServer, driver=remote"
 
 
-Specify the "driver" key filter on the remote system.
-The args will be rewritten on the remote system
-to strip out the "remote:" key prefix.
+Specify the "driver" key to filter plugins on the remote system.
+The args will be rewritten to strip out the "remote:" key prefix.
 Use the "remote:" prefix to apply keys to the remote
-device that would otherwise conflict with local keys:
+device only that would otherwise conflict with local keys:
 ::
 
     SoapySDRUtil --find="remote=myServer, remote:driver=bladerf"
@@ -109,18 +108,18 @@ and the remote stream driver will perform the conversion to/from floating point.
 
 **remote:scalar**
 The remote scalar specifies the floating point scale factor used
-when the user specifies a different remote vs local format.
+when the user specifies floats locally and integers over the link.
 By default the scale factor is 32768 to convert between
 1.0 full-scale floats and 16 bit shorts.
-Because Blade RF uses the lower 12 bits,
+For the Blade RF, which uses the lower 12 bits,
 specify {"remote:format":"CS16", "remote:scalar":2048}.
 
 **remote:mtu**
 The remote MTU specifies the maximum datagram transfer size in bytes.
 By default the MTU is just under 1500 bytes (the default ethernet MTU).
 Users may increase the MTU to improve throughput.
-Not all hardware supports jumbo size frames.
-Check your ethernet hardware and configuration before using this option.
+Not all hardware supports jumbo-frames.
+Check your ethernet configuration and hardware support before using this option.
 
 **remote:window**
 The remote window specifies the size of the kernel socket buffer in bytes.
