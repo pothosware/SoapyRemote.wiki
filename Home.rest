@@ -148,3 +148,18 @@ On linux, use sysctrl to set the maximum socket buffer size:
 
     sudo sysctl -w net.core.rmem_max=104857600
     sudo sysctl -w net.core.wmem_max=104857600
+
+**remote:priority**
+The remote priority specifies the scheduling priority of the server forwarding threads.
+Its recommended to use an elevated priority for the forwarding threads to reduce latency
+and to avoid potential hiccups like overflows and underflows.
+The priority is a floating point value between -1.0 (low), 0.0 (normal), and 1.0 (high).
+The default thread priority is slightly elevated above the default.
+Users may need to tweak their system configuration to allow elevated thread priority.
+The driver will print a warning if the thread priority setting is not possible.
+
+To allow elevated priority on linux, edit /etc/security/limits.conf
+and add the following line for your username:
+::
+
+    <username> hard rtprio 99
