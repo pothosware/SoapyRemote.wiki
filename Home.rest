@@ -68,7 +68,7 @@ the standard SoapySDR API, SoapySDRUtil, and any applications
 built on top of the SoapySDR API. However, users will need to
 specify an additional device argument to engage the remote support module:
 
-Specify the "remote" key to engage the support module.
+**Specify the "remote" key** to engage the support module.
 The value of the "remote" key should be the remote server's
 hostname or IP address. If a custom port was selected,
 the value should be specified as "myServer:portNum":
@@ -76,7 +76,7 @@ the value should be specified as "myServer:portNum":
 
     SoapySDRUtil --find="remote=myServer"
 
-Filter out local devices on the local system with the "driver" key.
+**Filter out local devices** with the "driver" key set to "remote".
 When the "driver" key specifies the "remote" plugin module,
 all other plugin modules will be ignored by the device enumeration routine:
 ::
@@ -84,7 +84,7 @@ all other plugin modules will be ignored by the device enumeration routine:
     SoapySDRUtil --find="remote=myServer, driver=remote"
 
 
-Specify the "driver" key to filter plugins on the remote system.
+**Specify the "remote:driver" key** to filter plugins on the remote system.
 The args will be rewritten to strip out the "remote:" key prefix.
 Use the "remote:" prefix to apply keys to the remote
 device only that would otherwise conflict with local keys:
