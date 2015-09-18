@@ -19,6 +19,16 @@ Potential use-cases for Soapy Remote:
 
 .. contents:: SoapyRemote table of contents
 
+^^^^^^^^^^^^^^^^^^^^^^^
+Installers
+^^^^^^^^^^^^^^^^^^^^^^^
+
+**Soon** SoapyRemote is fairly new, its not yet versioned off and packaged into the PPA and Pothos SDR windows installer. In the meantime, installing from source is about as simple as any source build can be.
+
+Pre-built installers for various systems are available through the Pothos SDR environment.
+
+* https://github.com/pothosware/pothos/wiki/Downloads
+
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Dependencies
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
