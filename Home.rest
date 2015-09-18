@@ -81,7 +81,7 @@ the value should be specified as "myServer:portNum":
     SoapySDRUtil --find="remote=myServer"
 
 ~~~~~~~~~~~~~~~~~~~~~~
-Ignore local devices
+Ignoring local devices
 ~~~~~~~~~~~~~~~~~~~~~~
 
 Filter out local devices with the "driver" key set to "remote".
@@ -198,3 +198,25 @@ and add the following line for your username:
 ::
 
     <username> hard rtprio 99
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Implementation details
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SoapyRemote is composed of two major pieces:
+The server, which is an executable that runs on the remote machine.
+And the client, which is just a regular SoapySDR plugin module
+that knows how to communicate with the server.
+
+The server operates a simple RPC protocol over the reliable TCP socket layer.
+The client connects to the server to perform
+device discovery, creation, and configuration settings.
+Stream configuration and controls are also implemented through the RPC,
+however the streams themselves use a separate protocol for high bandwidth.
+
+Streaming operates through a windowed-datagram protcol over the unreliable UDP socket layer.
+A stream receiver endpoint socket is responsible for buffering the incoming stream data,
+and sending out flow control messages to the sender endpoint.
+The sender endpoint waits on flow control messages and forwards the stream data to the receiver.
+The goal of the flow control is to never send more data into the link,
+than there is space within the socket buffers.
