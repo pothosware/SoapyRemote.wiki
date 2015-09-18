@@ -140,9 +140,10 @@ We can even use SoapyRemote to share the device locally to several processes:
 Remote stream args
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-There are several special stream arguments passed to setupStream()
-that can be used to configure the operation of the remote stream
-forwarding.
+There are several optional stream arguments for setupStream()
+that can be used to tweak the performance of the remote stream forwarding.
+Regardless, we recommend that linux users follow the instructions for sysctrl and limits.conf,
+as SoapyRemote can automatically take advantage of these reconfigured settings.
 
 ~~~~~~~~~~~~~~~~~~~~~~
 remote:format
