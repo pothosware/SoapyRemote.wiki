@@ -189,7 +189,7 @@ The remote priority specifies the scheduling priority of the server forwarding t
 Its recommended to use an elevated priority for the forwarding threads to reduce latency
 and to avoid potential hiccups like overflows and underflows.
 The priority is a floating point value between -1.0 (low), 0.0 (normal), and 1.0 (high).
-The default thread priority is slightly elevated above the default.
+By default, the server will try to elevate the priority for the forwarder threads.
 Users may need to tweak their system configuration to allow elevated thread priority.
 The driver will print a warning if the thread priority setting is not possible.
 
