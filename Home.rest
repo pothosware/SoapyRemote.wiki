@@ -195,6 +195,11 @@ The driver will print a warning if the buffer limit is exceeded.
 On linux, use sysctrl to set the maximum socket buffer size:
 ::
 
+    #I like big buffers and I can not lie
+    #You other developers can't deny
+    #That when a socket walks in with an itty bitty SO_RCVBUF
+    #And a sysctl limit in your face
+    #You must run,
     sudo sysctl -w net.core.rmem_max=104857600
     sudo sysctl -w net.core.wmem_max=104857600
 
