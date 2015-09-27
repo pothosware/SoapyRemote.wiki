@@ -157,7 +157,7 @@ on the remote device. By default the remote and local endpoints use
 the same data format. However users may want to conserve bandwidth
 by using complex shorts over the link, and using floats locally.
 Specify {"remote:format":"CS16"} to use complex 16-bit integers over the link,
-or specify {"remote:format":"CS8"} to use complex 8-bit integers over the link.
+or specify {"remote:format":"CS8"} to use complex 8-bit integers over the link;
 and the remote stream driver will perform the conversion to/from floating point.
 
 ~~~~~~~~~~~~~~~~~~~~~~
