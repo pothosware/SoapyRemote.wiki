@@ -165,8 +165,9 @@ remote:scalar
 
 The remote scalar specifies the floating point scale factor used
 when the user specifies floats locally and integers over the link.
-By default the scale factor is 32768 to convert between
-1.0 full-scale floats and 16 bit shorts.
+By default the scale factor is
+32768 to convert between 1.0 full-scale floats and 16-bit shorts,
+or 128 to convert between 1.0 full-scale floats and 8-bit shorts.
 For the Blade RF, which uses the lower 12 bits,
 specify {"remote:format":"CS16", "remote:scalar":2048}.
 
