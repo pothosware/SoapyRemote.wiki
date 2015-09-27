@@ -156,7 +156,8 @@ The remote format key specifies the stream format that should be used
 on the remote device. By default the remote and local endpoints use
 the same data format. However users may want to conserve bandwidth
 by using complex shorts over the link, and using floats locally.
-Specify {"remote:format":"CS16"} to use complex shorts over the link,
+Specify {"remote:format":"CS16"} to use complex 16-bit integers over the link,
+or specify {"remote:format":"CS8"} to use complex 8-bit integers over the link.
 and the remote stream driver will perform the conversion to/from floating point.
 
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -166,8 +167,8 @@ remote:scalar
 The remote scalar specifies the floating point scale factor used
 when the user specifies floats locally and integers over the link.
 By default the scale factor is
-32768 to convert between 1.0 full-scale floats and 16-bit shorts,
-or 128 to convert between 1.0 full-scale floats and 8-bit shorts.
+32768 to convert between 1.0 full-scale floats and 16-bit integers,
+or 128 to convert between 1.0 full-scale floats and 8-bit integers.
 For the Blade RF, which uses the lower 12 bits,
 specify {"remote:format":"CS16", "remote:scalar":2048}.
 
