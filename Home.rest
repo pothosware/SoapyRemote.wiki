@@ -154,7 +154,7 @@ with the gr-osmosdr source or sink block to work with a remote device.
 +----------------+------------+------------+--------------------------------------------------------------------------------------------------------------------+
 | driver         | remote     | optional   | Instructs SoapySDR to use the remote module. Required if SoapySDR might find other devices on the local machine.   |
 +----------------+------------+------------+--------------------------------------------------------------------------------------------------------------------+
-| remote:driver  | <myDriver> | optional   | Required if SoapySDR might find other devices on the remote machine. Example: "remote:driver=rtlsdr"               |
+| remote:driver  | <driverKey>| optional   | Required if SoapySDR might find other devices on the remote machine. Example: "remote:driver=rtlsdr"               |
 +----------------+------------+------------+--------------------------------------------------------------------------------------------------------------------+
 
 Putting it all together:
