@@ -86,7 +86,9 @@ specify an additional device argument to engage the remote support module:
 The "remote" device key
 ~~~~~~~~~~~~~~~~~~~~~~
 
-Specify the "remote" key to engage the support module.
+Specify the "remote" key to engage the support module at a specific address.
+When not specified, the remote module will attempt to automatically discover
+and enumerate servers on the local network.
 The value of the "remote" key should be the remote server's
 hostname or IP address. If a custom port was selected,
 the value should be specified as "myServer:portNum":
