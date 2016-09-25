@@ -58,6 +58,10 @@ The SoapyRemote project must be installed on both the remote and local system.
 Running the server
 ^^^^^^^^^^^^^^^^^^^^^^^
 
+~~~~~~~~~~~~~~~~~~~~~~
+Launching the server directly
+~~~~~~~~~~~~~~~~~~~~~~
+
 Run the server on the remote machine (the machine with the SDR hardware):
 ::
 
@@ -73,7 +77,11 @@ IPv6 address URLs are also supported:
 
     SoapySDRServer --bind="[::]:1234"
 
-Start the server in the background (linux):
+~~~~~~~~~~~~~~~~~~~~~~
+Using the systemd service (linux)
+~~~~~~~~~~~~~~~~~~~~~~
+
+Start the server in the background:
 ::
 
     sudo service SoapySDRServer start
@@ -81,7 +89,7 @@ Start the server in the background (linux):
     #is it running?
     journalctl -u SoapySDRServer
 
-Start the server automatically on startup (linux):
+Start the server automatically on startup:
 ::
 
     sudo systemctl enable SoapySDRServer
