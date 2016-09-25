@@ -73,6 +73,19 @@ IPv6 address URLs are also supported:
 
     SoapySDRServer --bind="[::]:1234"
 
+Start the server in the background (linux):
+::
+
+    sudo service SoapySDRServer start
+
+    #is it running?
+    journalctl -u SoapySDRServer
+
+Start the server automatically on startup (linux):
+::
+
+    sudo systemctl enable SoapySDRServer
+
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Remote device args
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
