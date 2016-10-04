@@ -84,7 +84,7 @@ Using the systemd service (linux)
 Start the server in the background:
 ::
 
-    sudo service SoapySDRServer start
+    sudo systemctl start SoapySDRServer
 
     #is it running?
     journalctl -u SoapySDRServer
