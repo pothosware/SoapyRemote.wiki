@@ -192,6 +192,22 @@ Putting it all together:
 
 .. _`GrOsmoSDR`: http://sdr.osmocom.org/trac/wiki/GrOsmoSDR
 
+~~~~~~~~~~~~~~~~~~~~~~
+The "remote:ipver" key (advanced)
+~~~~~~~~~~~~~~~~~~~~~~
+
+By default, the Soapy SDR server will bind to both IPv4 and IPv6 by default.
+When a remote address is **not** specified,
+the client will be able to discover both IPv4 and IPv6 services.
+When both services are discovered, IPv4 will be the preference.
+Use the "remote:ipver" key to selected the desired IP protocol version:
+::
+
+    SoapySDRUtil --find="remote=remote:ipver=6"
+
+* Notice that the resulting remote addresses field will be in IPv6 format.
+* If only one protocol is discovered, a result is yielded regardless of ipver.
+
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Remote stream args
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
