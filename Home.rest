@@ -193,6 +193,16 @@ Putting it all together:
 .. _`GrOsmoSDR`: http://sdr.osmocom.org/trac/wiki/GrOsmoSDR
 
 ~~~~~~~~~~~~~~~~~~~~~~
+The "remote:prot" key
+~~~~~~~~~~~~~~~~~~~~~~
+
+SoapyRemote streams can use either udp or tcp (udp is default).
+The "remote:prot" key is typically a stream-specific argument,
+however it can also be passed in as a device argument to
+set the default for all streams when "remote:prot" is not specified.
+See the Remote stream args section for more information...
+
+~~~~~~~~~~~~~~~~~~~~~~
 The "remote:ipver" key (advanced)
 ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -227,8 +237,8 @@ when the conversion to the local format is supported.
 Otherwise the remote and local endpoints use the same data format.
 
 However, users can manually override the remote format setting:
-Specify {"remote:format":"CS16"} to use complex 16-bit integers over the link,
-or specify {"remote:format":"CS8"} to use complex 8-bit integers over the link;
+Specify ``{"remote:format":"CS16"}`` to use complex 16-bit integers over the link,
+or specify ``{"remote:format":"CS8"}`` to use complex 8-bit integers over the link;
 and the remote stream driver will perform the conversion to/from floating point.
 
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -240,7 +250,7 @@ to convert between local and remote formats specified above.
 By default, the device's native full-scale value is used
 to convert between floats locally and integers over the link.
 Users can manually override this scaling by specifying the remote scalar.
-For example: {"remote:format":"CS16", "remote:scalar":2048}
+For example: ``{"remote:format":"CS16", "remote:scalar":2048}``
 
 ~~~~~~~~~~~~~~~~~~~~~~
 remote:mtu
@@ -295,6 +305,15 @@ and add the following line for your username:
 ::
 
     <username> hard rtprio 99
+
+~~~~~~~~~~~~~~~~~~~~~~
+remote:prot
+~~~~~~~~~~~~~~~~~~~~~~
+
+The remote protocol specifies using the tcp or udp protocol for streams.
+By default SoapyRemote streams are based around udp to preference throughput over reliability.
+However, some applications will require reliability and cannot afford the chance of packet loss.
+Example: ``{"remote:prot":"udp"}`` or ``{"remote:prot":"tcp"}``
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Implementation details
