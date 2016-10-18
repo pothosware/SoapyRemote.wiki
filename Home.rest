@@ -331,7 +331,8 @@ device discovery, creation, and configuration settings.
 Stream configuration and controls are also implemented through the RPC,
 however the streams themselves use a separate protocol for high bandwidth.
 
-Streaming operates through a windowed-datagram protcol over the unreliable UDP socket layer.
+Streaming operates through a windowed-datagram protcol over the unreliable UDP socket layer
+(although it can be switched to TCP for reliability at the expense of maximum throughput).
 A stream receiver endpoint socket is responsible for buffering the incoming stream data,
 and sending out flow control messages to the sender endpoint.
 The sender endpoint waits on flow control messages and forwards the stream data to the receiver.
