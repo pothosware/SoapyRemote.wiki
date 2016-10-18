@@ -203,9 +203,10 @@ set the default for all streams when "remote:prot" is not specified.
 See the Remote stream args section for more information...
 
 ~~~~~~~~~~~~~~~~~~~~~~
-The "remote:ipver" key (advanced)
+The "remote:ipver" key
 ~~~~~~~~~~~~~~~~~~~~~~
 
+Advanced use:
 By default, the Soapy SDR server will bind to both IPv4 and IPv6 by default.
 When a remote address is **not** specified,
 the client will be able to discover both IPv4 and IPv6 services.
