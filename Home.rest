@@ -214,7 +214,7 @@ When both services are discovered, IPv4 will be the preference.
 Use the "remote:ipver" key to selected the desired IP protocol version:
 ::
 
-    SoapySDRUtil --find="remote=remote:ipver=6"
+    SoapySDRUtil --find="remote:ipver=6"
 
 * Notice that the resulting remote addresses field will be in IPv6 format.
 * If only one protocol is discovered, a result is yielded regardless of ipver.
