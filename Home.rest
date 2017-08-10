@@ -141,6 +141,18 @@ device only that would otherwise conflict with local keys:
     SoapySDRUtil --find="remote=myServer, remote:driver=bladerf"
 
 ~~~~~~~~~~~~~~~~~~~~~~
+The "remote:timeout" key
+~~~~~~~~~~~~~~~~~~~~~~
+
+The default connection timeout is 50 milliseconds.
+In rare cases it may be useful to modify this timeout.
+Specify a new timeout value in units of microseconds
+using the "remote:timeout" device argument:
+::
+
+    SoapySDRUtil --find="remote=myServer, remote:timeout=1000000"
+
+~~~~~~~~~~~~~~~~~~~~~~
 UHD with remote devices
 ~~~~~~~~~~~~~~~~~~~~~~
 
