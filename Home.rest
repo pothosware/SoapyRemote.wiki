@@ -35,6 +35,11 @@ The remote device support has no additional dependencies other than SoapySDR its
 
 * Install SoapySDR: https://github.com/pothosware/SoapySDR/wiki
 
+Recommend installing avahi on Ubuntu (used for device discovery):
+::
+
+    sudo apt-get install avahi-daemon libavahi-client-dev
+
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Building Soapy Remote
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
