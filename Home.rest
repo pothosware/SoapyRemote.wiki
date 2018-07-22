@@ -270,6 +270,11 @@ to convert between floats locally and integers over the link.
 Users can manually override this scaling by specifying the remote scalar.
 For example: ``{"remote:format":"CS16", "remote:scalar":"2048"}``
 
+Example with Python bindings: 
+```python
+sdr_device.setupStream(SOAPY_SDR_RX, SOAPY_SDR_CS16, [0], {"remote:scalar": "2048"})
+```
+
 ~~~~~~~~~~~~~~~~~~~~~~
 remote:mtu
 ~~~~~~~~~~~~~~~~~~~~~~
