@@ -268,7 +268,7 @@ to convert between local and remote formats specified above.
 By default, the device's native full-scale value is used
 to convert between floats locally and integers over the link.
 Users can manually override this scaling by specifying the remote scalar.
-For example: ``{"remote:format":"CS16", "remote:scalar":2048}``
+For example: ``{"remote:format":"CS16", "remote:scalar":"2048"}``
 
 ~~~~~~~~~~~~~~~~~~~~~~
 remote:mtu
